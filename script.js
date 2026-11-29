@@ -92,23 +92,29 @@ window.addEventListener("hashchange", showPage);
 // After choosing a page from the Research menu, drop focus so the
 // menu closes (it stays open while anything inside it has focus).
 const menuItem = document.querySelector(".has-menu");
-const menuToggle = document.querySelector(".menu-toggle");
+const researchLink = menuItem.querySelector(":scope > a");
+const isTouch = window.matchMedia("(hover: none)").matches;   // phones, iPads
 
-function setMenu(open) {
-  menuItem.classList.toggle("open", open);
-  menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-}
+function setMenu(open) { menuItem.classList.toggle("open", open); }
 
-document.querySelectorAll(".nav-menu a, .has-menu > a").forEach(function (link) {
+// Choosing a page from the menu: drop focus and close the menu.
+document.querySelectorAll(".nav-menu a").forEach(function (link) {
   link.addEventListener("click", function () { link.blur(); setMenu(false); });
 });
 
-// Phones/iPads: the arrow beside Research opens and closes the menu;
-// tapping anywhere else closes it.
-menuToggle.addEventListener("click", function (e) {
-  e.stopPropagation();
-  setMenu(!menuItem.classList.contains("open"));
+// Research itself. Computers: a click goes to Projects (hover shows the menu).
+// Phones/iPads: the first tap opens the menu; tapping Research again goes to Projects.
+researchLink.addEventListener("click", function (e) {
+  if (isTouch && !menuItem.classList.contains("open")) {
+    e.preventDefault();
+    setMenu(true);
+    return;
+  }
+  researchLink.blur();
+  setMenu(false);
 });
+
+// Tapping anywhere else closes the menu.
 document.addEventListener("click", function (e) {
   if (!menuItem.contains(e.target)) setMenu(false);
 });

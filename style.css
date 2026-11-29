@@ -95,8 +95,8 @@ h1, h2, h3 { font-weight: 600; line-height: 1.25; }
 
 /* Research menu.
    Computers: hovering Research reveals it (holds "Workflow").
-   Phones/iPads (no hover): a small arrow beside Research opens it,
-   and it also lists "Projects" so both options are visible.
+   Phones/iPads (no hover): the first tap on Research opens it, and it
+   also lists "Projects"; a second tap on Research goes to Projects.
    padding-top bridges the gap so the menu doesn't close as the mouse moves down. */
 .has-menu { position: relative; display: inline-flex; align-items: center; }
 .nav-menu {
@@ -137,20 +137,8 @@ h1, h2, h3 { font-weight: 600; line-height: 1.25; }
 }
 .nav-menu a:hover { color: var(--text); background: var(--tag-bg); text-decoration: none; }
 
-.menu-toggle {
-  display: none;              /* computers use hover instead */
-  margin-left: 2px;
-  padding: 6px 4px;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-.menu-toggle svg { display: block; transition: transform 0.18s ease; }
-.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
 .touch-only { display: none !important; }
 @media (hover: none) {
-  .menu-toggle { display: inline-flex; }
   .nav-menu a.touch-only { display: block !important; }
 }
 
