@@ -95,7 +95,14 @@ const menuItem = document.querySelector(".has-menu");
 const researchLink = menuItem.querySelector(":scope > a");
 const isTouch = window.matchMedia("(hover: none)").matches;   // phones, iPads
 
-function setMenu(open) { menuItem.classList.toggle("open", open); }
+function setMenu(open) {
+  menuItem.classList.toggle("open", open);
+  // When closing, drop focus from anything in the menu so it can't hold it open
+  if (!open && menuItem.contains(document.activeElement)) document.activeElement.blur();
+}
+
+// Any page change closes the menu too (covers taps that change the page directly)
+window.addEventListener("hashchange", function () { setMenu(false); });
 
 // Choosing a page from the menu: drop focus and close the menu.
 document.querySelectorAll(".nav-menu a").forEach(function (link) {

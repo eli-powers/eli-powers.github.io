@@ -110,14 +110,16 @@ h1, h2, h3 { font-weight: 600; line-height: 1.25; }
   transform: translateY(-4px);
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
-.has-menu.open .nav-menu,
-.has-menu:focus-within .nav-menu {
+.has-menu.open .nav-menu {
   opacity: 1;
   visibility: visible;
   transform: none;
 }
+/* Computers only: hovering, or tabbing to it with the keyboard, also opens it.
+   (On phones a tapped item can keep focus, which would hold the menu open.) */
 @media (hover: hover) {
-  .has-menu:hover .nav-menu { opacity: 1; visibility: visible; transform: none; }
+  .has-menu:hover .nav-menu,
+  .has-menu:focus-within .nav-menu { opacity: 1; visibility: visible; transform: none; }
 }
 .nav-menu-box {
   display: block;
