@@ -93,9 +93,12 @@ h1, h2, h3 { font-weight: 600; line-height: 1.25; }
   border-bottom-color: var(--accent);
 }
 
-/* Research's hover menu (holds "Workflow").
+/* Research menu.
+   Computers: hovering Research reveals it (holds "Workflow").
+   Phones/iPads (no hover): a small arrow beside Research opens it,
+   and it also lists "Projects" so both options are visible.
    padding-top bridges the gap so the menu doesn't close as the mouse moves down. */
-.has-menu { position: relative; display: inline-block; }
+.has-menu { position: relative; display: inline-flex; align-items: center; }
 .nav-menu {
   position: absolute;
   top: 100%;
@@ -107,23 +110,49 @@ h1, h2, h3 { font-weight: 600; line-height: 1.25; }
   transform: translateY(-4px);
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
-.has-menu:hover .nav-menu,
+.has-menu.open .nav-menu,
 .has-menu:focus-within .nav-menu {
   opacity: 1;
   visibility: visible;
   transform: none;
 }
-.nav-menu a {
+@media (hover: hover) {
+  .has-menu:hover .nav-menu { opacity: 1; visibility: visible; transform: none; }
+}
+.nav-menu-box {
   display: block;
-  padding: 7px 14px;
+  min-width: 130px;
+  padding: 4px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--bg);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.nav-menu a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 6px;
   white-space: nowrap;
   font-size: 0.95rem;
 }
-.nav-menu a:hover { color: var(--text); background: var(--tag-bg); }
+.nav-menu a:hover { color: var(--text); background: var(--tag-bg); text-decoration: none; }
+
+.menu-toggle {
+  display: none;              /* computers use hover instead */
+  margin-left: 2px;
+  padding: 6px 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.menu-toggle svg { display: block; transition: transform 0.18s ease; }
+.has-menu.open .menu-toggle svg { transform: rotate(180deg); }
+.touch-only { display: none !important; }
+@media (hover: none) {
+  .menu-toggle { display: inline-flex; }
+  .nav-menu a.touch-only { display: block !important; }
+}
 
 /* Text-size buttons: two small joined buttons, styled like the theme toggle */
 .text-size { display: inline-flex; }
