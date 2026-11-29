@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eli Powers</title>
+  <meta name="description" content="Eli Powers: economics student at the University of Maryland. Research on inflation, AI diffusion and productivity.">
+
+  <!-- Tab icon and phone home-screen icon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Link previews (LinkedIn, iMessage, email, etc.). Images need full URLs. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elipowers.com/">
+  <meta property="og:title" content="Eli Powers">
+  <meta property="og:description" content="Economics student at the University of Maryland. Research on inflation, AI diffusion and productivity.">
+  <meta property="og:image" content="https://elipowers.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Pick the color theme BEFORE the page draws, so it never flashes the wrong colors.
+       Order: a choice the visitor saved with the toggle, otherwise their system setting. -->
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", saved || system);
+
+      // Same idea for text size: apply a saved size before the page draws.
+      var size = null;
+      try { size = localStorage.getItem("textSize"); } catch (e) {}
+      if (size) document.documentElement.style.fontSize = size + "%";
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar: name on the left, tabs + theme toggle on the right ===== -->
+  <header class="topbar">
+    <a class="brand" href="#home">Eli Powers</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-tab="home">Home</a>
+      <!-- Research: clicking goes to the Research list; hovering (or tabbing
+           to it with the keyboard) reveals a small menu with Workflow. -->
+      <span class="nav-item has-menu">
+        <a href="#research" data-tab="research">Research</a>
+        <span class="nav-menu">
+          <a href="#research/workflow">Workflow</a>
+        </span>
+      </span>
+      <a href="#resume" data-tab="resume">Résumé</a>
+      <!-- Text size: smaller / larger -->
+      <span class="text-size" role="group" aria-label="Text size">
+        <button class="size-btn" type="button" data-step="-1" aria-label="Smaller text" title="Smaller text">A<span>−</span></button>
+        <button class="size-btn" type="button" data-step="1" aria-label="Larger text" title="Larger text">A<span>+</span></button>
+      </span>
+      <button class="theme-toggle" type="button" aria-label="Switch light/dark mode" title="Switch light/dark mode">
+        <!-- moon icon (shown in light mode) -->
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <!-- sun icon (shown in dark mode) -->
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HOME ===================== -->
+    <section data-page="home" class="tab">
+      <div class="intro">
+        <img class="headshot" src="assets/headshot.jpg" alt="Headshot of Eli Powers" width="675" height="900">
+        <div class="intro-text">
+          <h1>Eli Powers</h1>
+
+          <!-- Bio -->
+          <div class="bio">
+            <p>I am a third-year undergraduate at the University of Maryland, College Park, pursuing a B.S. in Economics and a B.A. in Philosophy, Politics and Economics. I hope to pursue a PhD in macroeconomics, where I aim to study the implications of artificial intelligence for labor markets, productivity and inflation. I'm interested in a career in monetary policy, macroeconomic research and the emerging economics of AI.</p>
+            <p>You can find my research, completed and in progress, on the <a href="#research">Research</a> page.</p>
+          </div>
+
+          <ul class="contact">
+            <li><a href="mailto:powerseli42@gmail.com">powerseli42@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/eli-powers/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/eli-powers" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="#resume">Résumé</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEARCH ===================== -->
+    <!-- Two views live in this tab:
+           1. the list of projects (#research)
+           2. one page per project (#research/<name>)
+         The script shows one view at a time. -->
+    <section data-page="research" class="tab" hidden>
+
+      <!-- ---------- 1. LIST VIEW ---------- -->
+      <div class="research-list">
+        <h2 class="page-title">Research</h2>
+
+        <!-- Each card links to its project page. The two-line preview under
+             the title is filled in automatically from the first paragraph of
+             that project's Overview, so the text only lives in one place. -->
+        <a class="project-card" href="#research/ai-diffusion" data-project="ai-diffusion">
+          <h3>Measuring AI Diffusion: Implications for Productivity Beyond Aggregate Measures</h3>
+          <p class="meta"><span class="tag">Independent research · In progress</span> September 2026 – present</p>
+          <p class="preview"></p>
+        </a>
+
+        <a class="project-card" href="#research/fed-challenge" data-project="fed-challenge">
+          <h3>College Fed Challenge 2026: Inflation Analysis</h3>
+          <p class="meta"><span class="tag">National Finals · 3rd Place</span> University of Maryland · Fall 2026</p>
+          <p class="preview"></p>
+        </a>
+
+        <a class="project-card" href="#research/nycedc" data-project="nycedc">
+          <h3>Changes in the Life Sciences Sector: Implications for New York City</h3>
+          <p class="meta"><span class="tag">Capstone project</span> New York City Economic Development Corporation · Summer 2026</p>
+          <p class="preview"></p>
+        </a>
+
+        <!-- Pointer to the Workflow page (phones can't hover the nav menu) -->
+        <p class="workflow-pointer">How I take a project from question to verified result, and where coding agents fit in: <a href="#research/workflow">my workflow →</a></p>
+      </div>
+
+      <!-- ---------- 2. PROJECT PAGES ---------- -->
+
+      <!-- ===== College Fed Challenge ===== -->
+      <article class="project-page" data-project="fed-challenge" hidden>
+        <a class="back" href="#research">← All research</a>
+        <h2 class="project-title">College Fed Challenge 2026: Inflation Analysis</h2>
+        <p class="meta"><span class="tag">National Finals · 3rd Place</span> University of Maryland · Economics Association of Maryland · Fall 2026</p>
+
+        <!-- Key facts: one compact row under the title (stacks on phones) -->
+        <dl class="facts">
+          <div><dt>Finals</dt><dd>Federal Reserve Board, Nov. 20, 2026</dd></div>
+          <div><dt>My role</dt><dd>Led the team's inflation analysis</dd></div>
+          <div><dt>Team</dt><dd>Five UMD students; adviser Luminita Stevens</dd></div>
+        </dl>
+
+        <h3 class="sub-title">Overview</h3>
+        <div class="overview">
+          <!-- The first paragraph becomes the preview on the Research list. -->
+          <p>The College Fed Challenge asks teams to act as the Federal Open Market Committee (FOMC), assessing the economy and making a policy decision, then defending it to a panel of Federal Reserve judges in live Q&amp;A. Conditions at the time of the finals made that decision a difficult one. Inflation had stayed above the Fed's 2% target for 68 straight months through October, driven by both supply and demand. Supply shocks, more common since the pandemic, kept adding persistent pressure, while strong consumers and robust business investment pushed up demand at the same time. The result was an abnormal period: growth above potential, a strong headline labor market, and inflation that was too high. We had to decide what to look through, what was left, and what that meant for the dual mandate of maximum employment and stable prices.</p>
+          <p>I led the team's inflation analysis. I started with the numbers: what data we had for the presentation and what we didn't, then worked through the drivers to understand what was changing, what was significant and what was irregular. October PCE data would not be released until after the finals, so I built a bottom-up estimate of October PCE inflation from the BLS consumer and producer price indexes, mapping each component to its PCE line item. Roughly 68% of headline PCE was directly observed in the CPI or PPI; the rest needed seasonal adjustment, derived weights for composite items, or was carried forward using its average monthly change over the past year.</p>
+          <p>We concluded that inflation remained broad and too high, with signs of persistence, but little to no evidence of second-round effects: inflation was not bleeding into wages, and long-term expectations stayed anchored. With growth above potential and demand pressures that are more structural and won't fade the way supply shocks do, we recommended raising the federal funds target range 25 basis points, to 4.00–4.25%. The team placed third nationally.</p>
+        </div>
+
+        <h3 class="sub-title">At the finals</h3>
+        <!-- Two photos side by side (stacked on phones); click to enlarge -->
+        <div class="photos">
+          <figure class="photo reveal"><img src="assets/fed-challenge/photo_judges.jpg" alt="The UMD team with the finals judges at the Federal Reserve Board" loading="lazy" width="2000" height="1334"><figcaption>The UMD team with the finals judges</figcaption></figure>
+          <figure class="photo reveal"><img src="assets/fed-challenge/photo_waller.jpg" alt="The UMD team with Federal Reserve Governor Christopher Waller" loading="lazy" width="2000" height="1334"><figcaption>With Federal Reserve Governor Christopher Waller</figcaption></figure>
+        </div>
+        <p class="photo-credit">Photos: Federal Reserve Board</p>
+        <div class="placeholder">
+          <span class="ph-label">Placeholder: video</span>
+          YouTube recording of the finals (coming soon).
+        </div>
+
+        <h3 class="sub-title">Slides</h3>
+        <p class="note">My section of the team's finals deck. Click a slide to enlarge it.</p>
+        <div class="slides">
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_04.jpg" alt="Slide 4: Inflation: Firming Again After a Summer Lull" loading="lazy" width="1800" height="1013"><figcaption>Inflation: Firming Again After a Summer Lull</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_05.jpg" alt="Slide 5: Inflation: Broad Since the Low, Hotter at the Top" loading="lazy" width="1800" height="1013"><figcaption>Inflation: Broad Since the Low, Hotter at the Top</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_06.jpg" alt="Slide 6: Inflation: Three Shocks Now Drive the Excess" loading="lazy" width="1800" height="1013"><figcaption>Inflation: Three Shocks Now Drive the Excess</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_07.jpg" alt="Slide 7: Inflation: Tech Prices During the AI Buildout" loading="lazy" width="1800" height="1013"><figcaption>Inflation: Tech Prices During the AI Buildout</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_08.jpg" alt="Slide 8: Inflation: A First Round, Not a Spiral" loading="lazy" width="1800" height="1013"><figcaption>Inflation: A First Round, Not a Spiral</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_09.jpg" alt="Slide 9: Inflation: Early Signs of Persistence" loading="lazy" width="1800" height="1013"><figcaption>Inflation: Early Signs of Persistence</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_21.jpg" alt="Slide 21: Inflation Forecast: SPF Median with Oil Price Scenarios" loading="lazy" width="1800" height="1013"><figcaption>Inflation Forecast: SPF Median with Oil Price Scenarios</figcaption></figure>
+          <figure class="slide reveal"><img src="assets/fed-challenge/slide_22.jpg" alt="Slide 22: Policy Stance: Real Policy Rate Compared with r*" loading="lazy" width="1800" height="1013"><figcaption>Policy Stance: Real Policy Rate Compared with r*</figcaption></figure>
+        </div>
+
+        <h3 class="sub-title">Code and materials</h3>
+        <dl class="details">
+          <div><dt>Data</dt><dd>BEA, BLS, FRED/ALFRED, Survey of Professional Forecasters, New York Fed</dd></div>
+          <div><dt>Tools</dt><dd>Python, Excel, Claude Code, Codex</dd></div>
+        </dl>
+        <p class="link-row">
+          <a class="button" href="https://github.com/eli-powers/fed-challenge-2026-inflation" target="_blank" rel="noopener">Code and data on GitHub</a>
+          <a class="button" href="https://github.com/eli-powers/fed-challenge-2026-inflation/blob/main/01_Finals/slides/College_Fed_Challenge_Finals.pdf" target="_blank" rel="noopener">Full team deck (PDF)</a>
+        </p>
+      </article>
+
+      <!-- ===== AI diffusion ===== -->
+      <article class="project-page" data-project="ai-diffusion" hidden>
+        <a class="back" href="#research">← All research</a>
+        <h2 class="project-title">Measuring AI Diffusion: Implications for Productivity Beyond Aggregate Measures</h2>
+        <p class="meta"><span class="tag">Independent research · In progress</span> September 2026 – present</p>
+
+        <!-- Key facts: one compact row under the title (stacks on phones) -->
+        <dl class="facts">
+          <div><dt>Status</dt><dd>In progress</dd></div>
+          <div><dt>Data</dt><dd>Census BTOS, Ramp AI Index, Real-Time Population Survey</dd></div>        </dl>
+
+        <h3 class="sub-title">Overview</h3>
+        <div class="overview">
+          <p>This project is one of several I hope to pursue on the wide range of implications AI could have for our economy and society. It asks what headline data are not yet showing, and what that could mean for the data we will see soon. In 1987, Robert Solow observed that "you can see the computer age everywhere but in the productivity statistics." I see a similar gap today. AI appears to be changing how work gets done, yet headline productivity measures arrive with a lag, are often revised, and are difficult to measure in the first place. Newer data sources, including business surveys, firm spending data and worker surveys, offer additional glimpses of adoption and productivity that traditional measures may miss. The goal of this project is to find those misses, if there are any.</p>
+          <p class="in-progress-note">This project is in progress, and I'll add to this page as it develops.</p>
+        </div>
+      </article>
+
+      <!-- ===== NYCEDC ===== -->
+      <article class="project-page" data-project="nycedc" hidden>
+        <a class="back" href="#research">← All research</a>
+        <h2 class="project-title">Changes in the Life Sciences Sector: Implications for New York City</h2>
+        <p class="meta"><span class="tag">Capstone project</span> New York City Economic Development Corporation · July – August 2026</p>
+
+        <!-- Key facts: one compact row under the title (stacks on phones) -->
+        <dl class="facts">
+          <div><dt>My role</dt><dd>Business Development Intern</dd></div>
+          <div><dt>Scope</dt><dd>Six-week capstone</dd></div>
+          <div><dt>Output</dt><dd>Strategy presented to four NYCEDC teams</dd></div>
+        </dl>
+
+        <h3 class="sub-title">Overview</h3>
+        <div class="overview">
+          <p>During my internship on NYCEDC's Business Development team, my central focus was understanding the changing market dynamics of the life sciences industry and helping refine the Business Development approach for NYC life sciences. Coming into the summer, I had essentially no experience with the industry. Over six weeks, I learned it from the ground up while figuring out how to turn a large amount of research and data into something the team could actually use. I analyzed market and funding trends, real estate, venture capital, subsectors, AI/ML, talent, international capital flows, and NYC's position relative to other major life sciences markets, drawing on sources including PitchBook, fDi Markets and the NIH RePORTER API. I worked in Excel and Python, built peer comparisons and visualizations, and translated the analysis into recommendations, then presented the final strategy to the Business Development, Economics Research &amp; Policy, Life Sciences and Partnerships teams.</p>
+          <p>One of my biggest takeaways was learning how to ask better questions of the data: digging into why trends were occurring, following new questions as they emerged, and letting the data shape the broader story. The project pushed me beyond the research I had done independently or in school, and showed me what it takes to move from an initial question to an actionable recommendation.</p>
+          <p class="in-progress-note">This work was prepared for NYCEDC's internal use, so its data and findings are not shared here.</p>
+        </div>
+      </article>
+
+      <!-- ===== Workflow ===== -->
+      <article class="project-page" data-project="workflow" hidden>
+        <a class="back" href="#research">← Research</a>
+        <h2 class="project-title">Workflow</h2>
+
+        <p class="lede">My research workflow is always evolving as I learn more about economics, about research tools and procedures, and as the technology itself improves. This page outlines one part of it, how I use agentic AI tools.</p>
+        <p class="lede">I believe agentic tools are becoming pivotal for economists. Tools like Claude Code and Codex are very good at work that is tedious, takes time, and can be completed reliably, such as pulling data through APIs and building data pipelines. They are never a replacement for intellectual thought. What they do is accelerate work that would otherwise fill finite workdays. The best use I have found is higher-quality output, with more angles explored and more subtasks completed, including ones I might not have entertained before because of the time they would have required. That leaves my time for the harder problems, like planning, interpreting, verifying and the judgment calls the research depends on.</p>
+
+        <ol class="steps">
+          <li>
+            <h3>Start from the question</h3>
+            <p>I weigh what economists are discussing publicly against my own economic reasoning, and turn that into hypotheses I can test with data.</p>
+          </li>
+          <li>
+            <h3>Plan before building</h3>
+            <p>I think out loud, sharing my raw thoughts and having a model restate them in an objective, organized way. From there I write a plan, keeping the project's goals, scope and questions in an instruction file that carries across sessions.</p>
+          </li>
+          <li>
+            <h3>Delegate the reliable work</h3>
+            <p>A coordinator agent holds the plan and assigns defined tasks to sub-agents, such as retrieving BEA and BLS data or building a pipeline, choosing models by cost and effectiveness. Agents iterate until their work meets my standards.</p>
+          </li>
+          <li>
+            <h3>Verify everything</h3>
+            <p>Every number traces to a saved raw file and a script, claims rest on primary sources, and each claim is tagged by how it was verified. Codex then audits Claude's work independently against the raw data.</p>
+          </li>
+          <li>
+            <h3>Keep the judgment</h3>
+            <p>Framing, interpretation and policy calls are never settled between the models. When they disagree, both positions come to me and I decide. I read each finding myself, which is where irregularities show up and new questions emerge.</p>
+          </li>
+        </ol>
+
+        <h3 class="sub-title">See it in practice</h3>
+        <p>The <a href="#research/fed-challenge">College Fed Challenge</a> repository makes this workflow public:</p>
+        <ul class="practice-links">
+          <li><a href="https://github.com/eli-powers/fed-challenge-2026-inflation/blob/main/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md</a>: the coordinator's instructions, evidence standard and research workflow</li>
+          <li><a href="https://github.com/eli-powers/fed-challenge-2026-inflation/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>: Codex's instructions as independent auditor</li>
+          <li><a href="https://github.com/eli-powers/fed-challenge-2026-inflation/tree/main/06_Audits/00_audit_test" target="_blank" rel="noopener">Planted-error test</a>: the audit loop catching a deliberate mistake</li>
+          <li><a href="https://github.com/eli-powers/fed-challenge-2026-inflation/tree/main/06_Audits/slide3b_build" target="_blank" rel="noopener">Forecast slide audit</a>: Codex independently reproducing every plotted value</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <!-- ===================== RÉSUMÉ ===================== -->
+    <section data-page="resume" class="tab" hidden>
+      <div class="resume-head">
+        <h2 class="page-title">Résumé</h2>
+        <!-- To update: replace assets/Eli_Powers_Resume.pdf with the new file (same name). -->
+        <a class="button" href="assets/Eli_Powers_Resume.pdf" download>Download PDF</a>
+      </div>
+      <object class="resume-frame" data="assets/Eli_Powers_Resume.pdf#navpanes=0&view=FitH" type="application/pdf">
+        <p>Your browser can't show the PDF here. <a href="assets/Eli_Powers_Resume.pdf">Open the résumé</a>.</p>
+      </object>
+      <!-- Phones: embedded PDFs don't scroll on iPhone, so show a button instead (CSS switches) -->
+      <div class="resume-mobile">
+        <p>Open my résumé as a PDF to read or save it.</p>
+        <a class="button button-solid" href="assets/Eli_Powers_Resume.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Text-size slider: fixed on the right edge on wide screens.
+       5 steps, shown as tick marks: |__|__|__|__| turned on its side.
+       Big "A" at the top = larger text, small "a" at the bottom = smaller. -->
+  <div class="size-slider" aria-label="Text size">
+    <button class="slider-end" type="button" data-step="1" aria-label="Larger text" title="Larger text">A</button>
+    <div class="slider-box">
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <input class="slider-input" type="range" min="0" max="4" step="1" value="1" aria-label="Text size">
+    </div>
+    <button class="slider-end small" type="button" data-step="-1" aria-label="Smaller text" title="Smaller text">A</button>
+  </div>
+
+  <!-- Lightbox: an enlarged slide shown over the page. Click or press Esc to close. -->
+  <div class="lightbox" hidden><img alt=""></div>
+
+  <!-- Section map: a small "on this page" list fixed to the left of
+       project pages on wide screens. The script fills it in from the
+       page's section headings and highlights the one you're reading. -->
+  <nav class="page-map" aria-label="On this page" hidden></nav>
+
+  <footer class="footer">
+    <p>© 2026 Eli Powers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
