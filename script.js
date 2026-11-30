@@ -73,17 +73,23 @@ function showPage() {
 
 // ============================================================
 // "Next project" link at the bottom of each project page, in the
-// same order as the cards on the Research list (wrapping around).
+// same order as the cards on the Research list. The last project
+// points to the Workflow page instead of looping back to the first.
 // ============================================================
 const cards = Array.from(document.querySelectorAll(".project-card"));
 cards.forEach(function (card, i) {
-  const next = cards[(i + 1) % cards.length];
   const page = document.querySelector('.project-page[data-project="' + card.dataset.project + '"]');
-  if (!page || cards.length < 2) return;
+  if (!page) return;
   const link = document.createElement("a");
   link.className = "next-project";
-  link.href = next.getAttribute("href");
-  link.innerHTML = '<span>Next project</span>' + next.querySelector("h3").textContent;
+  const next = cards[i + 1];
+  if (next) {
+    link.href = next.getAttribute("href");
+    link.innerHTML = '<span>Next project</span>' + next.querySelector("h3").textContent;
+  } else {
+    link.href = "#research/workflow";
+    link.innerHTML = '<span>Next</span>See my workflow';
+  }
   page.appendChild(link);
 });
 
