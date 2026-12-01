@@ -700,3 +700,16 @@ main {
 .next-project::after { content: "→"; margin-left: 6px; display: inline-block; transition: transform 0.2s ease; }
 .next-project:hover { text-decoration: none; }
 .next-project:hover::after { transform: translateX(4px); }
+
+/* Finals video: keeps a 16:9 shape at any width */
+.video { margin: 8px 0 0; }
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { margin-top: 6px; font-size: 0.85rem; }
