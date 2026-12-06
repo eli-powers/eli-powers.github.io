@@ -68,7 +68,7 @@ function showPage() {
     pageTitle = document.querySelector('.project-page[data-project="' + project + '"] .project-title')
       .textContent.split(":")[0];   // short form: the part before any colon
   }
-  document.title = pageTitle ? pageTitle + " · Eli Powers" : "Eli Powers";
+  document.title = pageTitle ? pageTitle + " · Eli Powers" : "Eli Powers | Economics, University of Maryland";
 }
 
 // ============================================================
